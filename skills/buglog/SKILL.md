@@ -21,7 +21,7 @@ effort: default
 
 ## 2. 定位文档
 
-- 资料目录：`/Users/bytedance/Documents/资料/web/`
+- 资料目录：`$DOCS_DIR`（默认 `~/Documents/docs/`，可通过环境变量自定义）
 - 如果用户提供了 `$ARGUMENTS`，用关键词匹配目录下的文档
 - 如果未提供参数，根据当前 bug 涉及的功能模块推断对应文档
 - 如果匹配到多个文档，列出让用户选择
