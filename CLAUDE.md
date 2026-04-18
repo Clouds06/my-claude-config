@@ -11,6 +11,12 @@ Primary stack: TypeScript, with some Go backend services. Use TypeScript convent
 ## Git Workflow
 
 - Always use `git rebase` instead of `git merge` for integrating changes. Ask before choosing a git strategy if unclear.
+- After `git commit --amend` or any rebase operation, always run `git log -1 --stat` to verify the amend/rebase actually took effect before pushing. Pre-commit hook failures can cause silent amend failures, leaving the old commit in place.
+- Never commit directly on `develop`, `main`, or `master` branches. If currently on one of these branches, first pull the latest remote version (`git fetch && git pull`), then create a new feature branch before committing.
+
+## File Targeting
+
+- Before editing any file, if multiple similar files could be the intended target (e.g. settings panel vs main page, multiple config files), list the 2-3 candidates with their roles and ask the user to confirm before modifying.
 
 ## Debugging Guidelines
 

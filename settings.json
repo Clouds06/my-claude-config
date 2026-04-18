@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true
+  },
   "env": {
     "GITLAB_HOST": "gitlab.com",
     "GITLAB_TOKEN": "your-personal-access-token"
