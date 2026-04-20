@@ -22,6 +22,7 @@ A production-tested Claude Code (`~/.claude/`) configuration built for frontend 
 └── skills/                      # Custom slash commands
     ├── analyze/SKILL.md         # Code analysis → design doc
     ├── buglog/SKILL.md          # Extract bug fix from session → append to doc
+    ├── chrome-mcp/SKILL.md      # Manage dedicated Chrome for chrome-devtools-remote MCP
     ├── debug/SKILL.md           # Evidence-driven debugging with runtime logs
     ├── review/SKILL.md          # Structured code review (Critical/High/Medium/Low)
     └── mr/SKILL.md              # GitLab MR operations via API
