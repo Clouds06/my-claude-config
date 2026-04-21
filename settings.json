@@ -4,7 +4,8 @@
   },
   "env": {
     "GITLAB_HOST": "gitlab.com",
-    "GITLAB_TOKEN": "your-personal-access-token"
+    "GITLAB_TOKEN": "your-personal-access-token",
+    "DOCS_DIR": "~/Documents/docs"
   },
   "hooks": {
     "PreToolUse": [
