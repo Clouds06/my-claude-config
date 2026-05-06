@@ -8,6 +8,20 @@ Primary stack: TypeScript, with some Go backend services. Use TypeScript convent
 
 - This project uses English-only in all code, prompts, and comments. Never add Chinese text, keywords, or signal words to any source files.
 
+## Code Simplicity
+
+- Write the minimum code that solves the stated problem. No speculative features, no "flexibility" or configurability the user didn't ask for.
+- Don't add error handling for scenarios that can't actually occur in this codebase. Trust internal code and framework guarantees; only validate at real system boundaries.
+- Don't introduce abstractions for code used in only one place. Inline it.
+- If your draft is significantly longer or more layered than the task seems to require, stop and ask whether the extra complexity is wanted before continuing.
+
+## Surgical Edits
+
+- When editing existing code, change only what's needed for the task. Don't reformat, rename, or "clean up" adjacent code, comments, or imports that weren't part of the request.
+- Don't delete pre-existing dead code, commented-out blocks, or seemingly-redundant logic — they may exist for reasons not visible. Mention them in your summary instead of removing.
+- Match the surrounding style even if you'd write it differently from scratch.
+- Only remove imports, variables, or functions that YOUR changes orphaned, never pre-existing unused ones.
+
 ## Git Workflow
 
 - Always use `git rebase` instead of `git merge` for integrating changes. Ask before choosing a git strategy if unclear.
