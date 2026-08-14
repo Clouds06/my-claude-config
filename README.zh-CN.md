@@ -2,7 +2,7 @@
 
 [English](./README.md) ｜ 中文
 
-AI 辅助前端开发的 Claude Code 配置（TypeScript，部分 Go）：7 个工作流 skill、5 个 hook，打包成可安装的插件。
+AI 辅助前端开发的 Claude Code 配置（TypeScript，部分 Go）：7 个工作流 skill、5 个 hook 脚本（挂在 3 个事件上），打包成可安装的插件。
 
 ## 安装
 

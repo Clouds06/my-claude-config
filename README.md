@@ -2,7 +2,7 @@
 
 English ｜ [中文](./README.zh-CN.md)
 
-Claude Code config for AI-assisted frontend work (TypeScript, some Go): 7 workflow skills and 5 hooks, packaged as an installable plugin.
+Claude Code config for AI-assisted frontend work (TypeScript, some Go): 7 workflow skills and 5 hook scripts across 3 events, packaged as an installable plugin.
 
 ## Install
 

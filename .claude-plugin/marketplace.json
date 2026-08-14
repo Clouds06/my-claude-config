@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "ai-dev-workflow",
-      "description": "Turn AI-assisted coding into a gated pipeline: spec-first analysis, evidence-driven debugging, structured review, branch-safe commits, GitLab MR operations, single-file HTML reports — plus hooks that block a commit from skipping pre-commit checks and stop the agent from claiming completion without machine evidence.",
+      "description": "Turn AI-assisted coding into a gated pipeline: spec-first analysis, evidence-driven debugging, structured review, branch-safe commits, GitLab MR operations — plus hooks that block a commit from skipping pre-commit checks and stop the agent from claiming completion without machine evidence.",
       "source": "./plugins/ai-dev-workflow",
       "category": "development",
       "homepage": "https://github.com/Clouds06/my-claude-config"
