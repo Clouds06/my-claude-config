@@ -1,6 +1,6 @@
 ---
 name: mr
-description: Operate GitLab Merge Requests (create, read comments, update description, etc.)
+description: "Operate GitLab Merge Requests through the API — create, read review comments, update the description, reply, list open MRs. Works against any GitLab instance via $GITLAB_HOST. Invoke with /mr — deliberately manual, because it writes to a remote."
 user-invocable: true
 disable-model-invocation: true
 allowed-tools: Bash, Read, Grep, Glob
@@ -84,12 +84,13 @@ curl -s "https://${GITLAB_HOST}/api/v4/projects/${PROJECT_ID}/merge_requests?sta
 
 ## Setup
 
-Add these to your `~/.claude/settings.json`:
+Add these to your `~/.claude/settings.json`. Reference the token from your shell
+environment rather than pasting it into a file that may be committed:
 ```json
 {
   "env": {
     "GITLAB_HOST": "gitlab.com",
-    "GITLAB_TOKEN": "your-personal-access-token"
+    "GITLAB_TOKEN": "${GITLAB_TOKEN}"
   }
 }
 ```

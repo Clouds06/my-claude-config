@@ -1,0 +1,10 @@
+{
+  "name": "ai-dev-workflow",
+  "version": "0.2.0",
+  "description": "Workflow skills and quality-gate hooks for AI-assisted frontend development (TypeScript + Go). Skills cover spec-first analysis, evidence-driven debugging, structured review, branch-safe commits, GitLab MR operations, dedicated CDP Chrome, bug-fix archiving and single-file HTML reports. Hooks block --no-verify commits and refuse a completion claim that has no machine evidence behind it.",
+  "author": {
+    "name": "Clouds06"
+  },
+  "homepage": "https://github.com/Clouds06/my-claude-config",
+  "license": "MIT"
+}

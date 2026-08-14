@@ -1,0 +1,56 @@
+{
+  "description": "Four quality gates. Two are hard (they block): --no-verify commits are refused, and a completion claim with no verification command behind it is sent back once. Two are sensors (they only warn): edits to linter config, and console.log left behind in edited JS/TS. Plus a desktop notification when a task ends.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/block-no-verify.sh\"",
+            "statusMessage": "Checking for --no-verify..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/config-protection.sh\"",
+            "statusMessage": "Checking config protection..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/console-warn.sh\"",
+            "statusMessage": "Checking for console.log..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/require-evidence.sh\"",
+            "statusMessage": "Checking for verification evidence..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/desktop-notify.sh\"",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Evidence-driven debugging with runtime log instrumentation — insert logs, reproduce, analyze, fix, verify, cleanup
+description: "Evidence-driven debugging with runtime log instrumentation — rank hypotheses, insert logs, reproduce, analyse the real values, fix, verify, remove the logs. Use when a bug's cause is not obvious from reading the code, when a previous guess already failed, or when the user says: 'debug this', 'why is this happening', 'add logging and find out', 'it fails only at runtime', '查一下为什么', '插日志排查', '别猜，找证据'. Never fix without log evidence."
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: Bash, Read, Write, Edit, Grep, Glob, Agent
@@ -18,7 +18,7 @@ Use runtime log instrumentation to debug issues with actual evidence instead of 
 
 1. **Start the debug log server** (if not already running):
    ```bash
-   node ~/.claude/scripts/debug-server.mjs &
+   node "${CLAUDE_PLUGIN_ROOT}/scripts/debug-server.mjs" &
    ```
    Parse the JSON output to get `sessionId`, `ingestUrl`, and `logFile`.
 

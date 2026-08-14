@@ -1,134 +1,87 @@
-# My Claude Code Configuration
+# my-claude-config
 
-A production-tested Claude Code (`~/.claude/`) configuration built for frontend development workflows (TypeScript + Go). Developed over 45+ sessions and 700+ messages of daily use.
+English ｜ [中文](./README.zh-CN.md)
 
-## What's Inside
+Claude Code config for AI-assisted frontend work (TypeScript, some Go): 7 workflow skills and 5 hooks, packaged as an installable plugin.
+
+## Install
 
 ```
-├── CLAUDE.md                    # Global rules (auto-loaded every session)
-├── settings.json                # Hooks configuration
-├── rules/                       # Rules by topic (auto-loaded)
-│   ├── code-conventions.md      # Language & stack conventions
-│   ├── git-workflow.md          # Git rebase-first workflow
-│   ├── debugging.md             # Hypothesis-first debugging with sub-agents
-│   └── pre-commit.md            # Impact scope review before commit
-├── hooks/                       # Lifecycle hook scripts
-│   ├── block-no-verify.sh       # Block git commit --no-verify
-│   ├── config-protection.sh     # Warn on linter config modifications
-│   ├── console-warn.sh          # Detect console.log after edits
-│   └── desktop-notify.sh        # macOS notification on task completion
-├── scripts/
-│   └── debug-server.mjs         # Local HTTP log collection server for /debug
-└── skills/                      # Custom slash commands
-    ├── analyze/SKILL.md         # Code analysis → design doc
-    ├── buglog/SKILL.md          # Extract bug fix from session → append to doc
-    ├── chrome-mcp/SKILL.md      # Manage dedicated Chrome for chrome-devtools-remote MCP
-    ├── debug/SKILL.md           # Evidence-driven debugging with runtime logs
-    ├── review/SKILL.md          # Structured code review (Critical/High/Medium/Low)
-    └── mr/SKILL.md              # GitLab MR operations via API
+/plugin marketplace add Clouds06/my-claude-config
+/plugin install ai-dev-workflow@my-claude-config
 ```
 
-## Design Philosophy
+A plugin can't install rules (Claude Code only reads them from your own config directory), so copy that part by hand:
 
-**Four-layer configuration system:**
-
-| Layer | Mechanism | Purpose | Trigger |
-|-------|-----------|---------|---------|
-| **Rules** | `rules/*.md` | Define "what to do" — conventions and guidelines | Auto-loaded every session |
-| **Hooks** | `settings.json` | Ensure "must do" — automated quality gates | Fires on tool use, 100% deterministic |
-| **Skills** | `skills/` | Package "how to do" — reusable workflows | User invokes via `/command` |
-| **Memory** | `projects/*/memory/` | Remember "for whom" — user profile & preferences | Auto-read, persists across sessions |
-
-## Key Features
-
-### Hypothesis-First Debugging (`rules/debugging.md`)
-Instead of letting Claude try fixes one by one (trial-and-error), it must:
-1. List 2-3 hypotheses ranked by likelihood
-2. Use parallel sub-agents to investigate simultaneously
-3. Wait for user confirmation before making changes
-4. Auto-stop after 2 failed attempts, summarize findings, re-evaluate
-
-### Evidence-Driven Debug Mode (`/debug`)
-Port of Cursor's Debug Mode to Claude Code:
-1. Starts a local HTTP server to collect runtime logs
-2. Inserts `fetch` log points at strategic code locations
-3. User reproduces the bug — Claude reads actual runtime data
-4. Fixes based on evidence, not guessing
-5. Verifies fix with before/after log comparison
-6. Cleans up all instrumentation
-
-### Pre-Commit Impact Review (`/review` + `rules/pre-commit.md`)
-Before every commit, automatically checks:
-- **CSS scope**: Do style changes leak to global or unrelated components?
-- **Logic scope**: Do changes affect shared utils/global state beyond the target module?
-- **Dependency safety**: ESM/CJS compatibility for new dependencies
-- **Convention compliance**: English-only in code, prompts, and comments
-
-### Automated Quality Hooks
-- **block-no-verify**: Prevents skipping pre-commit hooks (fix the issue, don't bypass it)
-- **config-protection**: Warns when modifying linter/formatter configs (fix the code, not the rules)
-- **console-warn**: Catches leftover `console.log` statements after edits
-- **desktop-notify**: macOS notification when Claude finishes (useful for long tasks)
-
-### Knowledge Loop
 ```
-/analyze → develop → /review → /mr → /buglog
-    ↑                                    |
-    └────── experience feeds back ───────┘
+cp CLAUDE.md ~/.claude/CLAUDE.md
+cp -r rules   ~/.claude/rules
 ```
 
-## Installation
+## Skills
 
-1. **Copy files** to your `~/.claude/` directory:
-   ```bash
-   cp -r rules/ hooks/ scripts/ skills/ ~/.claude/
-   cp CLAUDE.md ~/.claude/
-   ```
+| Skill | Invocation | What |
+|---|---|---|
+| `analyze` | auto / `/analyze` | Design doc whose change points resolve to `file:line` and whose tasks carry acceptance criteria |
+| `debug` | auto / `/debug` | Rank hypotheses → instrument with runtime logs → locate from real values → remove the logs |
+| `review` | auto / `/review` | Severity grading plus blast radius: leaking CSS, shared utils, global state, config |
+| `buglog` | auto / `/buglog` | Pull a solved bug out of the session into symptom / investigation / root cause / fix |
+| `commit` | `/commit` | Refuse protected branches, branch off a fresh pull, verify the commit landed |
+| `mr` | `/mr` | GitLab MR operations against any instance via `$GITLAB_HOST` |
+| `chrome-cdp` | auto / `/chrome-cdp` | Start / stop / check a Chrome dedicated to MCP (CDP on 9222, isolated profile), so automation never touches your daily browser |
 
-2. **Merge hooks** into your `~/.claude/settings.json`:
-   ```bash
-   # Review settings.json in this repo, then merge the "hooks" section
-   # into your existing ~/.claude/settings.json
-   ```
+## Hooks
 
-3. **Configure environment** (for `/mr` skill):
-   Add to `~/.claude/settings.json`:
-   ```json
-   {
-     "env": {
-       "GITLAB_HOST": "gitlab.com",
-       "GITLAB_TOKEN": "your-personal-access-token"
-     }
-   }
-   ```
+| Hook | Event | Blocks | Behaviour |
+|---|---|---|---|
+| `block-no-verify` | PreToolUse(Bash) | **yes** | Refuses any git command carrying `--no-verify` |
+| `require-evidence` | Stop | **yes** | Sends the answer back once when a turn changed files, claimed completion, and ran no check. `SKIP_EVIDENCE_GATE=1` opts out |
+| `config-protection` | PreToolUse(Edit\|Write) | no | On an edit to lint / format / type config, notes that a failing check is fixed in the code, not by loosening the config |
+| `console-warn` | PostToolUse(Edit\|Write) | no | After editing a JS/TS file, lists any `console.log` / `debugger` left in it, with line numbers |
+| `desktop-notify` | Stop | no | Fires a macOS notification when the task ends |
 
-4. **Make hooks executable**:
-   ```bash
-   chmod +x ~/.claude/hooks/*.sh
-   ```
+## MCP
 
-## Usage
+MCP is what lets the model act instead of telling you where to click. No MCP config ships here (those carry per-person endpoints and credentials), but by usage these are the categories worth wiring up:
 
-| Command | When to use |
-|---------|-------------|
-| `/analyze <module>` | Before starting a feature — generate a design doc |
-| `/debug <bug description>` | Debugging UI/frontend bugs that can't be unit-tested |
-| `/review` | Before committing — structured review with severity grading |
-| `/mr create` | Create a GitLab Merge Request |
-| `/buglog` | After fixing a bug — record the solution to your design doc |
+| Kind | Used for | Notes |
+|---|---|---|
+| Browser (chrome-devtools / playwright) | Open the real page, pick elements, screenshot, read console errors | The highest-value one for frontend, and where nearly all of my ~340 MCP calls went. Letting it look at the render beats reading the code and guessing. Pair with `chrome-cdp` above for an isolated profile |
+| Library docs (Context7 and similar) | Inject current API signatures on demand | Fixes "API hallucination", which is usually a stale-version problem rather than a reasoning one |
+| Design (Figma) | Read component structure and design variables | More exact than eyeballing a screenshot; the tooling counterpart to the reference-image rule |
+| Docs / knowledge base | Pull specs and notes into the session | Removes the copy-paste step |
 
-## Customization
+A few things learned:
 
-- **Rules**: Edit files in `rules/` or add new `.md` files — they're auto-loaded
-- **Hooks**: Modify `settings.json` hooks section, scripts in `hooks/`
-- **Skills**: Each skill is a standalone `SKILL.md` — edit or add new ones in `skills/`
-- **CLAUDE.md**: Add project-specific rules (this file is the central entry point)
+- **If a CLI can do it, skip the MCP.** An MCP that only wraps a command line costs more tokens and is harder to debug than just running the command.
+- **MCP tool descriptions sit in every session**, so each server adds fixed overhead. Enable per project rather than globally.
+- **Auth expires** (cookies, OAuth tokens) and the resulting errors read like broken functionality. Check the login state first.
 
-## Background
+## Notes
 
-This configuration was iteratively built to solve real pain points:
-- **19 instances of wrong-approach debugging** → hypothesis-first rules + parallel sub-agents
-- **Convention violations requiring reverts** → rules + pre-commit hooks
-- **UI bugs with no test coverage** → `/debug` evidence-driven mode
-- **Repeated manual workflows** → skills for analyze/review/buglog/mr
+- A rule written in `rules/` may or may not be followed; a hook always runs. Anything that must not go wrong is a hook here.
+- Skills that change git state or write to a remote (`commit`, `mr`) are manual-only. The rest just read code or write documents, so the model may invoke them itself.
+- Every skill description lists trigger phrases in English and Chinese. Without them, `/mr` got 45 invocations and `analyze` got 6 — not because `analyze` was worse, but because nobody remembered it existed.
+- All five hooks have a reproducible stdin test: feed it a JSON payload, assert the exit code and output. A hook is code too — untested, you don't know whether it runs.
+- Before handing work to a sub-agent, agree on what it must hand back that you can check — a per-item table, test output, a screenshot diff. Otherwise you get "done". See `rules/delegation.md`.
+- For styling and UI work, give a reference image or page instead of describing the look in words. See `rules/visual-work.md`.
 
+## Layout
+
+```
+├── .claude-plugin/marketplace.json   # makes this repo installable
+├── CLAUDE.md                         # global rules (manual copy)
+├── rules/                            # code-conventions, debugging, delegation,
+│                                     # git-workflow, pre-commit, visual-work
+├── settings.json                     # env + enabled plugins, no secrets
+└── plugins/ai-dev-workflow/          # the installable half
+```
+
+## Limits
+
+- macOS only: `desktop-notify`, `chrome-cdp`
+- `mr` is GitLab only, no GitHub equivalent
+- Hooks need `python3` on PATH
+- `review` overlaps the built-in review; kept for the blast-radius checks
+
+Built over 515 sessions and ~6,500 prompts of daily use. MIT.

@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review staged or recent changes with structured severity grading and impact scope analysis
+description: "Review staged or recent changes with severity grading (Critical/High/Medium/Low) and, specifically, blast-radius analysis: does this CSS leak past its component, does this shared util change behaviour elsewhere, does this touch global state or config. Use before committing, or when the user says: 'review this', 'check my changes', 'did I break anything else', '看下这个改动', '影响范围有多大', '提交前检查一下'. Complements the built-in code review by focusing on scope leakage rather than line-level correctness."
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: Bash, Read, Grep, Glob, Agent, Edit

@@ -1,13 +1,13 @@
 ---
-name: chrome-mcp
-description: Manage a dedicated Chrome instance for the chrome-devtools-remote MCP server (CDP on :9222, isolated profile). Use when the user asks to start/stop/check MCP Chrome, says "use chrome mcp", "起一下 chrome mcp", "debug with chrome mcp", or requests browser automation (open page, screenshot, inspect DOM, read console) via MCP without another browser tool specified.
+name: chrome-cdp
+description: Manage the lifecycle of a dedicated Chrome instance that browser MCP servers connect to over the DevTools Protocol (CDP on :9222, isolated profile). This manages the browser process, not the MCP tools themselves. Use when the user asks to start/stop/check that Chrome, says "use chrome mcp", "start the CDP chrome", "起一下 chrome mcp", "debug with chrome mcp", or asks for browser automation (open page, screenshot, inspect DOM, read console) without naming another browser tool.
 user-invocable: true
 disable-model-invocation: false
 allowed-tools: Bash, Read
 argument-hint: [start|stop|status]
 ---
 
-# chrome-mcp
+# chrome-cdp
 
 Launch, check, or stop a dedicated Chrome instance bound to Chrome DevTools Protocol on `127.0.0.1:9222`, used by the `chrome-devtools-remote` MCP server. Uses an isolated profile at `~/.chrome-mcp-profile` so it coexists with the user's daily Chrome.
 
